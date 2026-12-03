@@ -6,7 +6,7 @@ website: http://TheBusyBiscuit.github.io
 softdepend: [PlaceholderAPI]
 
 main: io.github.thebusybiscuit.rankprefixplus.RankPrefixPlus
-api-version: 1.13
+api-version: '1.21'
 
 permissions:
   RankPrefixPlus.chatcolors:

@@ -1,5 +1,5 @@
 options:
-  auto-update: true
+  auto-update: false
   use-scoreboard-teams: true
   update-delay-in-ticks: 100
   

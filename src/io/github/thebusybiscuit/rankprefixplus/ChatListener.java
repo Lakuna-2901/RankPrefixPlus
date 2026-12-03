@@ -41,7 +41,16 @@ public class ChatListener implements Listener {
 			
 			format = plugin.replaceUnicodes(format);
 			
-			e.setFormat(ChatColor.translateAlternateColorCodes('&', plugin.applyPlaceholders(e.getPlayer(), format)));
+			// Port fix: the archived upstream never substituted the layout tokens
+			// ({PREFIX}/{PLAYER}/{SUFFIX}/{MESSAGE}), so chat rendered the raw layout.
+			String rendered = ChatColor.translateAlternateColorCodes('&', plugin.applyPlaceholders(e.getPlayer(), format));
+			String prefix = rank != null && rank.getPrefix() != null ? ChatColor.translateAlternateColorCodes('&', rank.getPrefix()) : "";
+			String suffix = rank != null && rank.getSuffix() != null ? ChatColor.translateAlternateColorCodes('&', rank.getSuffix()) : "";
+			rendered = rendered.replace("{PREFIX}", prefix.replace("%", "%%"));
+			rendered = rendered.replace("{SUFFIX}", suffix.replace("%", "%%"));
+			rendered = rendered.replace("{PLAYER}", "%1$s");
+			rendered = rendered.replace("{MESSAGE}", "%2$s");
+			e.setFormat(rendered);
 			message = ChatColor.translateAlternateColorCodes('&', chatcolor) + message;
 		}
 		
